@@ -1,0 +1,10 @@
+[
+    {"id":"P001","destination":"A","weight":5,"priority":9,"deadline":"10:00"},
+    {"id":"P002","destination":"B","weight":4,"priority":8,"deadline":"11:00"},
+    {"id":"P003","destination":"C","weight":7,"priority":6,"deadline":"12:00"},
+    {"id":"P004","destination":"D","weight":3,"priority":10,"deadline":"09:30"},
+    {"id":"P005","destination":"E","weight":6,"priority":7,"deadline":"13:00"},
+    {"id":"P006","destination":"A","weight":2,"priority":5,"deadline":"14:00"},
+    {"id":"P007","destination":"C","weight":5,"priority":9,"deadline":"11:30"},
+    {"id":"P008","destination":"B","weight":3,"priority":6,"deadline":"15:00"}
+]

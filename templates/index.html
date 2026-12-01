@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CourierPro | Mini Courier Planner</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+<aside class="sidebar">
+<h2>?? CourierPro</h2>
+<p>DELIVERY MANAGEMENT</p>
+<a href="#overview">Dashboard</a>
+<a href="#parcels">Parcels</a>
+<a href="#add">Add Parcel</a>
+<a href="#route">Delivery Route</a>
+<a href="#performance">Performance</a>
+</aside>
+
+<main>
+<header>
+<div>
+<h1>Mini-Courier Planner</h1>
+<p>Intelligent Courier Management System</p>
+</div>
+<button onclick="runPlanner()">Run Optimization</button>
+</header>
+
+<section id="overview">
+<h2>Overview</h2>
+<div class="cards">
+<div class="card"><span>Total Parcels</span><h2 id="total">0</h2></div>
+<div class="card"><span>Selected Parcels</span><h2 id="selected">0</h2></div>
+<div class="card"><span>Vehicle Capacity</span><h2>20 kg</h2></div>
+<div class="card"><span>Route Distance</span><h2 id="distance">0 km</h2></div>
+</div>
+</section>
+
+<section id="add">
+<h2>Add New Parcel</h2>
+<div class="panel">
+<form id="parcelForm">
+<input id="pid" placeholder="Parcel ID (P009)" required>
+<select id="destination">
+<option value="A">Location A</option>
+<option value="B">Location B</option>
+<option value="C">Location C</option>
+<option value="D">Location D</option>
+<option value="E">Location E</option>
+</select>
+<input id="weight" type="number" min="1" placeholder="Weight (kg)" required>
+<input id="priority" type="number" min="1" max="10" placeholder="Priority (1-10)" required>
+<input id="deadline" type="time" required>
+<button type="submit">Add Parcel</button>
+</form>
+<p id="message"></p>
+</div>
+</section>
+
+<section id="parcels">
+<h2>Parcel Management</h2>
+<div class="panel">
+<table>
+<thead>
+<tr>
+<th>ID</th><th>Destination</th><th>Weight</th>
+<th>Priority</th><th>Deadline</th><th>Action</th>
+</tr>
+</thead>
+<tbody id="parcelTable"></tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>Optimal Packing Plan</h2>
+<div class="panel">
+<p id="packingInfo">Waiting for optimization...</p>
+<div id="selectedList"></div>
+</div>
+</section>
+
+<section id="route">
+<h2>Delivery Route</h2>
+<div class="panel">
+<div id="map" style="height:400px"></div>
+<p id="routeDisplay"></p>
+<h3 id="routeDistance"></h3>
+</div>
+</section>
+
+<section id="performance">
+<h2>Algorithm Performance</h2>
+<div class="panel">
+<canvas id="performanceChart"></canvas>
+</div>
+</section>
+
+<footer>CourierPro | Design & Analysis of Algorithms Capstone</footer>
+</main>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
