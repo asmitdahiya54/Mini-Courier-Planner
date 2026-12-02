@@ -1,4 +1,8 @@
-from flask import Flask, render_template, jsonify, request
+﻿from flask import Flask, render_template, jsonify, request
+from sorting import merge_sort_trace
+from tsp import nearest_neighbor_trace
+from knapsack import knapsack_details
+from dijkstra import dijkstra_with_paths
 import json
 import time
 import os
@@ -8,6 +12,7 @@ from knapsack import knapsack
 from graph import calculate_all_distances
 from tsp import nearest_neighbor
 from performance import save_performance
+from benchmark import run_benchmarks
 
 app = Flask(__name__)
 
@@ -126,5 +131,94 @@ def delete_parcel(parcel_id):
 
     return jsonify({"message": "Parcel deleted successfully"})
 
+@app.route("/algorithms")
+def algorithms_page():
+    return render_template("algorithms.html")
+
+
+@app.route("/api/algorithm-details")
+def algorithm_details():
+
+    parcels = read_json(PARCEL_FILE)
+    graph = read_json(GRAPH_FILE)
+
+    # Merge Sort visualization
+    sorted_parcels, sorting_steps = merge_sort_trace(parcels)
+
+    # Knapsack DP visualization
+    selected, value, dp_table = knapsack_details(
+        sorted_parcels, 20
+    )
+
+    # Dijkstra shortest paths from depot
+    source = "Depot" if "Depot" in graph else next(iter(graph))
+
+    distances, paths = dijkstra_with_paths(graph, source)
+
+    return jsonify({
+        "sorting": {
+            "sorted": sorted_parcels,
+            "steps": sorting_steps
+        },
+        "knapsack": {
+            "table": dp_table,
+            "selected": selected,
+            "value": value,
+            "capacity": 20
+        },
+        "dijkstra": {
+            "source": source,
+            "distances": distances,
+            "paths": paths
+        }
+    })
+    
+@app.route("/tsp")
+def tsp_page():
+    return render_template("tsp.html")
+
+
+@app.route("/api/tsp-details")
+def tsp_details():
+
+    parcels = read_json(PARCEL_FILE)
+    graph = read_json(GRAPH_FILE)
+
+    selected, value = knapsack(
+        merge_sort(parcels), 20
+    )
+
+    distances = calculate_all_distances(graph)
+
+    locations = list(dict.fromkeys(
+        p["destination"] for p in selected
+    ))
+
+    route, distance, steps = nearest_neighbor_trace(
+        distances, locations
+    )
+
+    return jsonify({
+        "route": route,
+        "distance": distance,
+        "steps": steps,
+        "locations": locations,
+        "priority_value": value
+    })    
+
+@app.route("/benchmark")
+def benchmark_page():
+    return render_template("benchmark.html")
+
+
+@app.route("/api/benchmark/run", methods=["POST"])
+def benchmark_api():
+    try:
+        result = run_benchmarks(trials=3)
+        return jsonify(result)
+    except Exception as error:
+        return jsonify({"error": str(error)}), 500
+
 if __name__ == "__main__":
     app.run(debug=True)
+

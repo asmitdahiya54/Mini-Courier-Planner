@@ -1,0 +1,276 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CourierPro | Algorithm Center</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+.visual-page{max-width:1250px;margin:auto}
+.visual-card{background:white;border:1px solid #e9edf4;border-radius:13px;padding:24px;margin:20px 0;box-shadow:0 5px 24px #14233f08}
+.visual-card h2{margin-bottom:12px}
+.visual-card p{color:#8793a7;font-size:12px;margin-bottom:18px}
+.visual-btn{background:#3867e8;color:white;border:0;border-radius:7px;padding:11px 17px;cursor:pointer;font-weight:700}
+.visual-table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}
+.visual-table th,.visual-table td{padding:9px;border:1px solid #e9edf4;text-align:center;font-size:11px;white-space:nowrap}
+.visual-table th{background:#edf3ff;color:#3157bd}
+.visual-table td.active{background:#dce8ff;color:#2149ac;font-weight:bold}
+.step{padding:12px;margin:8px 0;background:#f5f7fb;border-radius:7px;font-size:12px}
+.result{color:#3867e8;font-weight:700}
+.path-row{padding:12px;border-bottom:1px solid #e9edf4;font-size:12px}
+.back-link{display:inline-block;margin-bottom:20px;color:#3867e8;text-decoration:none;font-weight:700}
+
+/* COURIERPRO PROFESSIONAL PAGE DESIGN */
+
+:root {
+ --ink:#17243b;
+ --muted:#748198;
+ --line:#e7ecf4;
+ --accent:#3563e9;
+}
+
+body {
+ font-family:Inter,"Segoe UI",Arial,sans-serif !important;
+ background:#f4f6fb !important;
+ color:var(--ink) !important;
+}
+
+h1 {
+ font-size:34px !important;
+ letter-spacing:-1.2px !important;
+ color:var(--ink);
+}
+
+h2 {
+ letter-spacing:-.45px;
+}
+
+.visual-card,
+.tsp-card,
+.card {
+ background:#fff !important;
+ border:1px solid var(--line) !important;
+ border-radius:16px !important;
+ box-shadow:0 10px 28px rgba(22,38,67,.045) !important;
+ padding:26px !important;
+ margin:18px 0 !important;
+}
+
+.visual-card h2,
+.tsp-card h2,
+.card h2 {
+ font-size:19px !important;
+}
+
+.visual-card p,
+.tsp-card p,
+.subtitle {
+ font-size:13px !important;
+ line-height:1.75;
+ color:var(--muted) !important;
+}
+
+.visual-btn,
+.controls button,
+button {
+ border-radius:9px !important;
+ font-size:12px !important;
+ padding:12px 17px !important;
+}
+
+.visual-btn,
+.controls button {
+ background:var(--accent) !important;
+}
+
+.step,
+.step-card {
+ background:#f7f9fd !important;
+ border:1px solid #edf1f7 !important;
+ border-left:4px solid #7f9cf0 !important;
+ border-radius:10px !important;
+ padding:16px !important;
+ line-height:1.8;
+}
+
+.visual-table th,
+.visual-table td,
+table th,
+table td {
+ padding:12px 14px !important;
+ border-bottom:1px solid #edf0f5 !important;
+}
+
+.visual-table th,
+table th {
+ background:#f6f8fc !important;
+ color:#64738a !important;
+}
+
+.tsp-stat,
+.stat {
+ background:#f6f8fc !important;
+ border:1px solid #edf1f7 !important;
+ border-radius:11px !important;
+ padding:20px !important;
+}
+
+.tsp-stat h2,
+.stat h2 {
+ color:var(--accent) !important;
+}
+
+.final-route {
+ background:linear-gradient(120deg,#142541,#203b66) !important;
+ border-radius:11px !important;
+ padding:24px !important;
+}
+
+.progress {
+ background:#edf0f5 !important;
+ border-radius:20px !important;
+}
+
+.progress div {
+ background:linear-gradient(90deg,#3563e9,#83a3ff) !important;
+}
+
+@media(max-width:760px) {
+ h1 {font-size:28px !important}
+ .visual-card,.tsp-card,.card {padding:19px !important}
+}
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="main" style="margin-left:0">
+<div class="visual-page">
+
+<a class="back-link" href="/">← Back to Dashboard</a>
+
+<h1>Algorithm Visualization Center</h1>
+<p>Explore the algorithms powering CourierPro.</p>
+<a href="/benchmark" class="back-link"
+style="display:inline-block;margin:12px 0;padding:12px 18px;
+background:#315fe4;color:white;border-radius:8px;
+text-decoration:none;font-weight:bold;">
+📊 Open Benchmark Laboratory →
+</a>
+<a href="/tsp" class="back-link">
+    Open Interactive TSP Simulator →
+</a>
+
+<div class="visual-card">
+<h2>01. Merge Sort</h2>
+<p>Divide and conquer sorting based on parcel priority.</p>
+<button class="visual-btn" onclick="loadAlgorithms()">Load Sorting Steps</button>
+<div id="sortingResult"></div>
+</div>
+
+<div class="visual-card">
+<h2>02. 0/1 Knapsack â€“ Dynamic Programming</h2>
+<p>Explore the DP table used to maximize parcel priority within vehicle capacity.</p>
+<div id="knapsackSummary" class="result"></div>
+<div id="dpTable"></div>
+</div>
+
+<div class="visual-card">
+<h2>03. Dijkstra Shortest Path</h2>
+<p>Shortest paths from the depot using a min-priority queue.</p>
+<div id="dijkstraResult"></div>
+</div>
+
+<div class="visual-card">
+<h2>04. Algorithm Complexity</h2>
+<table class="visual-table">
+<tr><th>Algorithm</th><th>Technique</th><th>Time Complexity</th><th>Space Complexity</th></tr>
+<tr><td>Merge Sort</td><td>Divide and Conquer</td><td>O(n log n)</td><td>O(n)</td></tr>
+<tr><td>0/1 Knapsack</td><td>Dynamic Programming</td><td>O(nW)</td><td>O(nW)</td></tr>
+<tr><td>Dijkstra</td><td>Greedy + Min Heap</td><td>O((V+E) log V)</td><td>O(V+E)</td></tr>
+<tr><td>Nearest Neighbor TSP</td><td>Approximation Heuristic</td><td>O(VÂ²)</td><td>O(V)</td></tr>
+</table>
+</div>
+
+</div>
+</div>
+
+<script>
+async function loadAlgorithms(){
+    const button = document.querySelector(".visual-btn");
+    button.disabled = true;
+    button.innerText = "Loading...";
+
+    try {
+        const response = await fetch("/api/algorithm-details");
+        if(!response.ok) throw new Error("API request failed");
+
+        const data = await response.json();
+
+        // Merge Sort steps
+        document.getElementById("sortingResult").innerHTML =
+            "<h3 style='margin-top:20px'>Sorting execution trace</h3>" +
+            data.sorting.steps.map((step,i)=>`
+                <div class="step">
+                    <b>Step ${i+1}: ${step.stage}</b><br>
+                    ${step.items.join(" → ")}
+                </div>
+            `).join("") +
+            "<p class='result'>Final order: " +
+            data.sorting.sorted.map(p=>p.id).join(" → ") +
+            "</p>";
+
+        // Knapsack DP
+        const table = data.knapsack.table;
+        let html = "<table class='visual-table'><tr><th>Parcel / Capacity</th>";
+
+        for(let w=0;w<table[0].length;w++){
+            html += `<th>${w}</th>`;
+        }
+        html += "</tr>";
+
+        table.forEach((row,i)=>{
+            html += `<tr><th>${i===0?"Initial":data.sorting.sorted[i-1].id}</th>`;
+            row.forEach(value=>{
+                html += `<td>${value}</td>`;
+            });
+            html += "</tr>";
+        });
+
+        html += "</table>";
+
+        document.getElementById("dpTable").innerHTML = html;
+
+        document.getElementById("knapsackSummary").innerHTML =
+            `Maximum priority: ${data.knapsack.value}<br>`+
+            `Selected parcels: ${data.knapsack.selected.map(p=>p.id).join(", ")}`;
+
+        // Dijkstra
+        const dij = data.dijkstra;
+
+        document.getElementById("dijkstraResult").innerHTML =
+            "<h3>Source: "+dij.source+"</h3>" +
+            Object.keys(dij.distances).map(node=>`
+                <div class="path-row">
+                    <b>${node}</b>
+                    <span class="result"> ${dij.distances[node]} km</span><br>
+                    Shortest path: ${(dij.paths[node]||[]).join(" → ") || "Unreachable"}
+                </div>
+            `).join("");
+
+    } catch(error) {
+        alert("Unable to load algorithm details: "+error.message);
+    } finally {
+        button.disabled = false;
+        button.innerText = "Refresh Sorting Steps";
+    }
+}
+
+loadAlgorithms();
+</script>
+</body>
+</html>
+
+
+

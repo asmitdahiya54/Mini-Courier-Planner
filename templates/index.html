@@ -1,108 +1,430 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CourierPro | Mini Courier Planner</title>
-<link rel="stylesheet" href="/static/style.css">
+<title>CourierPro | Intelligent Logistics</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<link rel="stylesheet" href="/static/style.css">
 </head>
+
 <body>
 
+<div class="app">
+
 <aside class="sidebar">
-<h2>?? CourierPro</h2>
-<p>DELIVERY MANAGEMENT</p>
-<a href="#overview">Dashboard</a>
-<a href="#parcels">Parcels</a>
-<a href="#add">Add Parcel</a>
-<a href="#route">Delivery Route</a>
-<a href="#performance">Performance</a>
+    <div class="brand">
+        <div class="brand-icon">C</div>
+        <div>
+            <h2>CourierPro</h2>
+            <small>SMART LOGISTICS</small>
+        </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <nav>
+        <a href="#overview" class="nav-item active">▦ <span>Overview</span></a>
+        <a href="#parcels" class="nav-item">▤ <span>Parcels</span></a>
+        <a href="#add" class="nav-item">＋ <span>Add Parcel</span></a>
+        <a href="#packing" class="nav-item">▣ <span>Optimization</span></a>
+        <a href="#route" class="nav-item">⌖ <span>Route Planner</span></a>
+        <a href="#performance" class="nav-item">▥ <span>Analytics</span></a>
+<a href="/algorithms" class="nav-item">⌘ <span>Algorithm Center</span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="system-status">
+            <span class="status-dot"></span>
+            System Operational
+        </div>
+        <small>DAA CAPSTONE PROJECT</small>
+        <small>Version 2.0.0</small>
+    </div>
 </aside>
 
-<main>
-<header>
-<div>
-<h1>Mini-Courier Planner</h1>
-<p>Intelligent Courier Management System</p>
-</div>
-<button onclick="runPlanner()">Run Optimization</button>
+<main class="main">
+
+<header class="topbar">
+    <div>
+        <div class="breadcrumb">Workspace / Dashboard</div>
+        <h1>Welcome to CourierPro</h1>
+        <p>Intelligent delivery planning and optimization.</p>
+    </div>
+
+    <div class="top-actions">
+        <span class="live-status"><span class="status-dot"></span> Live System</span>
+        <button class="primary-btn" onclick="runPlanner()">
+            ↻ Run Optimization
+        </button>
+    </div>
 </header>
 
 <section id="overview">
-<h2>Overview</h2>
-<div class="cards">
-<div class="card"><span>Total Parcels</span><h2 id="total">0</h2></div>
-<div class="card"><span>Selected Parcels</span><h2 id="selected">0</h2></div>
-<div class="card"><span>Vehicle Capacity</span><h2>20 kg</h2></div>
-<div class="card"><span>Route Distance</span><h2 id="distance">0 km</h2></div>
-</div>
+    <div class="section-heading">
+        <div>
+            <h2>Overview</h2>
+            <p>Your courier operation at a glance.</p>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Total Parcels</span>
+                <span class="stat-icon blue">▤</span>
+            </div>
+            <h2 id="total">0</h2>
+            <small>Registered parcels</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Selected Parcels</span>
+                <span class="stat-icon green">✓</span>
+            </div>
+            <h2 id="selected">0</h2>
+            <small>Optimal selection</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Vehicle Capacity</span>
+                <span class="stat-icon purple">▣</span>
+            </div>
+            <h2>20 <span class="unit">kg</span></h2>
+            <small>Maximum load capacity</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Route Distance</span>
+                <span class="stat-icon orange">⌖</span>
+            </div>
+            <h2 id="distance">0 <span class="unit">km</span></h2>
+            <small>Optimized tour distance</small>
+        </div>
+    </div>
 </section>
 
 <section id="add">
-<h2>Add New Parcel</h2>
-<div class="panel">
-<form id="parcelForm">
-<input id="pid" placeholder="Parcel ID (P009)" required>
-<select id="destination">
-<option value="A">Location A</option>
-<option value="B">Location B</option>
-<option value="C">Location C</option>
-<option value="D">Location D</option>
-<option value="E">Location E</option>
-</select>
-<input id="weight" type="number" min="1" placeholder="Weight (kg)" required>
-<input id="priority" type="number" min="1" max="10" placeholder="Priority (1-10)" required>
-<input id="deadline" type="time" required>
-<button type="submit">Add Parcel</button>
-</form>
-<p id="message"></p>
-</div>
+    <div class="section-heading">
+        <div>
+            <h2>Parcel Management</h2>
+            <p>Register a new shipment for delivery.</p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <h3>Add New Parcel</h3>
+            <span class="tag">NEW SHIPMENT</span>
+        </div>
+
+        <form id="parcelForm">
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Parcel ID</label>
+                    <input id="pid" placeholder="Example: P009" required>
+                </div>
+
+                <div class="field">
+                    <label>Destination</label>
+                    <select id="destination">
+                        <option value="A">Location A</option>
+                        <option value="B">Location B</option>
+                        <option value="C">Location C</option>
+                        <option value="D">Location D</option>
+                        <option value="E">Location E</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Weight (kg)</label>
+                    <input id="weight" type="number" min="1" placeholder="Enter weight" required>
+                </div>
+
+                <div class="field">
+                    <label>Priority (1–10)</label>
+                    <input id="priority" type="number" min="1" max="10" placeholder="Priority" required>
+                </div>
+
+                <div class="field">
+                    <label>Delivery Deadline</label>
+                    <input id="deadline" type="time" required>
+                </div>
+
+                <div class="field form-action">
+                    <label>&nbsp;</label>
+                    <button class="primary-btn" type="submit">+ Add Parcel</button>
+                </div>
+            </div>
+        </form>
+        <p id="message" class="message"></p>
+    </div>
 </section>
 
 <section id="parcels">
-<h2>Parcel Management</h2>
-<div class="panel">
-<table>
-<thead>
-<tr>
-<th>ID</th><th>Destination</th><th>Weight</th>
-<th>Priority</th><th>Deadline</th><th>Action</th>
-</tr>
-</thead>
-<tbody id="parcelTable"></tbody>
-</table>
-</div>
+    <div class="section-heading">
+        <div>
+            <h2>Shipment Directory</h2>
+            <p>Monitor and manage registered parcels.</p>
+        </div>
+        <input id="searchParcel" class="search-input" placeholder="Search parcel..." oninput="filterParcels()">
+    </div>
+
+    <div class="panel table-panel">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>PARCEL ID</th>
+                        <th>DESTINATION</th>
+                        <th>WEIGHT</th>
+                        <th>PRIORITY</th>
+                        <th>DEADLINE</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+                <tbody id="parcelTable">
+                    <tr><td colspan="6">Loading parcels...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 </section>
 
-<section>
-<h2>Optimal Packing Plan</h2>
-<div class="panel">
-<p id="packingInfo">Waiting for optimization...</p>
-<div id="selectedList"></div>
-</div>
+<section id="packing">
+    <div class="section-heading">
+        <div>
+            <h2>Optimization Center</h2>
+            <p>Dynamic programming based parcel selection.</p>
+        </div>
+        <span class="tag success-tag">0/1 KNAPSACK</span>
+    </div>
+
+    <div class="optimization-grid">
+        <div class="panel">
+            <div class="panel-heading">
+                <h3>Optimal Packing Plan</h3>
+            </div>
+
+            <div class="packing-summary">
+                <div>
+                    <small>Selected Weight</small>
+                    <h2 id="packingWeight">0 kg</h2>
+                </div>
+                <div>
+                    <small>Priority Value</small>
+                    <h2 id="packingValue">0</h2>
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div id="capacityProgress" class="progress-fill"></div>
+            </div>
+            <p id="capacityText" class="muted">0% capacity used</p>
+
+            <h4 class="subheading">Selected Shipments</h4>
+            <div id="selectedList" class="selected-list">Run optimization to view results.</div>
+        </div>
+
+        <div class="panel algorithm-panel">
+            <span class="algorithm-number">01</span>
+            <h3>Dynamic Programming</h3>
+            <p>0/1 Knapsack selects the parcel combination that maximizes total priority while respecting the vehicle's capacity.</p>
+            <div class="algorithm-meta">
+                <span>Method: Bottom-up DP</span>
+                <span>Capacity: 20 kg</span>
+                <span>Time: O(nW)</span>
+            </div>
+        </div>
+    </div>
 </section>
 
 <section id="route">
-<h2>Delivery Route</h2>
-<div class="panel">
-<div id="map" style="height:400px"></div>
-<p id="routeDisplay"></p>
-<h3 id="routeDistance"></h3>
-</div>
+    <div class="section-heading">
+        <div>
+            <h2>Route Intelligence</h2>
+            <p>Delivery locations and optimized route visualization.</p>
+        </div>
+        <span class="tag">DIJKSTRA + TSP</span>
+    </div>
+
+    <div class="panel">
+        <div id="map"></div>
+
+        <div class="route-summary">
+            <div>
+                <small>DELIVERY SEQUENCE</small>
+                <h3 id="routeDisplay">Waiting for optimization...</h3>
+            </div>
+            <div class="route-distance-box">
+                <small>TOTAL DISTANCE</small>
+                <h2 id="routeDistance">0 km</h2>
+            </div>
+        </div>
+
+        <div class="legend">
+            <span><i class="legend-dot depot-dot"></i> Depot</span>
+            <span><i class="legend-dot delivery-dot"></i> Delivery location</span>
+            <span><i class="legend-line"></i> Planned route</span>
+        </div>
+    </div>
 </section>
 
 <section id="performance">
-<h2>Algorithm Performance</h2>
-<div class="panel">
-<canvas id="performanceChart"></canvas>
-</div>
+    <div class="section-heading">
+        <div>
+            <h2>Algorithm Analytics</h2>
+            <p>Execution time of major algorithmic components.</p>
+        </div>
+        <span class="tag">RUNTIME ANALYSIS</span>
+    </div>
+
+    <div class="panel">
+        <div class="chart-header">
+            <div>
+                <h3>Algorithm Performance</h3>
+                <p class="muted">Measured in seconds per execution.</p>
+            </div>
+            <span class="chart-indicator">● Current run</span>
+        </div>
+        <div class="chart-container">
+            <canvas id="performanceChart"></canvas>
+        </div>
+    </div>
 </section>
 
-<footer>CourierPro | Design & Analysis of Algorithms Capstone</footer>
+<footer>
+    <strong>CourierPro</strong>
+    <span>Mini-Courier Planner | Design & Analysis of Algorithms</span>
+    <span>Academic Project · 2026</span>
+</footer>
+
 </main>
+</div>
 
 <script src="/static/script.js"></script>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.querySelectorAll("[data-algorithm-center-link]")
+        .forEach(el => el.remove());
+
+    const links = Array.from(document.querySelectorAll("a"));
+
+    const analytics = links.find(a =>
+        a.textContent.trim().toLowerCase() === "analytics"
+    );
+
+    if (!analytics) {
+        console.error("Analytics navigation link not found");
+        return;
+    }
+
+    const link = analytics.cloneNode(true);
+
+    link.href = "/algorithms";
+    link.setAttribute("data-algorithm-center-link", "true");
+    link.removeAttribute("id");
+    link.classList.remove("active");
+
+    Array.from(link.childNodes).forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE) node.remove();
+    });
+
+    link.appendChild(document.createTextNode(" Algorithm Center"));
+
+    link.style.display = "flex";
+    link.style.alignItems = "center";
+    link.style.gap = "12px";
+    link.style.marginTop = "8px";
+    link.style.cursor = "pointer";
+    link.style.transition = "all .2s ease";
+
+    link.addEventListener("mouseenter", () => {
+        link.style.background = "#263D64";
+    });
+
+    link.addEventListener("mouseleave", () => {
+        link.style.background = "";
+    });
+
+    analytics.parentNode.insertBefore(
+        link,
+        analytics.nextSibling
+    );
+});
+</script>
+<script id="courier-algorithm-navigation">
+document.addEventListener("DOMContentLoaded", function () {
+
+    const sidebar = document.querySelector(
+        ".sidebar, aside, nav"
+    );
+
+    if (!sidebar) {
+        console.error("Sidebar not found");
+        return;
+    }
+
+    let link = document.querySelector(
+        "#courier-algorithm-link"
+    );
+
+    if (!link) {
+        link = document.createElement("a");
+        link.id = "courier-algorithm-link";
+    }
+
+    link.href = "/algorithms";
+    link.innerHTML = '<span>🧠</span><span>Algorithm Center</span>';
+
+    link.style.cssText = `
+        display:flex !important;
+        align-items:center;
+        gap:12px;
+        padding:14px 16px;
+        margin:10px 0;
+        border-radius:10px;
+        color:#dce7f8 !important;
+        background:#263d64;
+        text-decoration:none !important;
+        font-weight:600;
+        font-size:15px;
+        width:100%;
+        box-sizing:border-box;
+        cursor:pointer;
+    `;
+
+    const analytics = Array.from(
+        sidebar.querySelectorAll("a")
+    ).find(a =>
+        a.textContent.toLowerCase().includes("analytics")
+    );
+
+    if (analytics && !link.isConnected) {
+        analytics.insertAdjacentElement("afterend", link);
+    } else if (!link.isConnected) {
+        sidebar.appendChild(link);
+    }
+});
+</script>
 </body>
 </html>
+
+
+
+

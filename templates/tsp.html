@@ -1,0 +1,331 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CourierPro | TSP Simulator</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+.tsp-wrap{max-width:1150px;margin:auto}
+.tsp-card{background:white;padding:24px;border:1px solid #e9edf4;border-radius:13px;margin:20px 0}
+.tsp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.tsp-stat{background:#f5f7fb;padding:18px;border-radius:9px}
+.tsp-stat small{color:#8793a7;font-size:10px}
+.tsp-stat h2{margin-top:10px;color:#3867e8}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.controls button{padding:12px 20px;border:0;border-radius:7px;background:#3867e8;color:white;font-weight:bold;cursor:pointer}
+.controls button:disabled{opacity:.5}
+.step-card{padding:17px;background:#f5f7fb;border-radius:9px;margin:12px 0;border-left:4px solid #3867e8}
+.selected-location{color:#159b72;font-weight:bold}
+.candidate{display:inline-block;padding:8px 12px;background:#edf2ff;border-radius:7px;margin:5px;font-size:11px}
+.final-route{background:#14233f;color:white;padding:22px;border-radius:10px;line-height:2}
+.progress{height:8px;background:#e9edf4;border-radius:20px;margin-top:18px;overflow:hidden}
+.progress div{height:100%;background:#3867e8;width:0;transition:width .3s}
+@media(max-width:650px){.tsp-stats{grid-template-columns:1fr}}
+
+/* COURIERPRO PROFESSIONAL PAGE DESIGN */
+
+:root {
+ --ink:#17243b;
+ --muted:#748198;
+ --line:#e7ecf4;
+ --accent:#3563e9;
+}
+
+body {
+ font-family:Inter,"Segoe UI",Arial,sans-serif !important;
+ background:#f4f6fb !important;
+ color:var(--ink) !important;
+}
+
+h1 {
+ font-size:34px !important;
+ letter-spacing:-1.2px !important;
+ color:var(--ink);
+}
+
+h2 {
+ letter-spacing:-.45px;
+}
+
+.visual-card,
+.tsp-card,
+.card {
+ background:#fff !important;
+ border:1px solid var(--line) !important;
+ border-radius:16px !important;
+ box-shadow:0 10px 28px rgba(22,38,67,.045) !important;
+ padding:26px !important;
+ margin:18px 0 !important;
+}
+
+.visual-card h2,
+.tsp-card h2,
+.card h2 {
+ font-size:19px !important;
+}
+
+.visual-card p,
+.tsp-card p,
+.subtitle {
+ font-size:13px !important;
+ line-height:1.75;
+ color:var(--muted) !important;
+}
+
+.visual-btn,
+.controls button,
+button {
+ border-radius:9px !important;
+ font-size:12px !important;
+ padding:12px 17px !important;
+}
+
+.visual-btn,
+.controls button {
+ background:var(--accent) !important;
+}
+
+.step,
+.step-card {
+ background:#f7f9fd !important;
+ border:1px solid #edf1f7 !important;
+ border-left:4px solid #7f9cf0 !important;
+ border-radius:10px !important;
+ padding:16px !important;
+ line-height:1.8;
+}
+
+.visual-table th,
+.visual-table td,
+table th,
+table td {
+ padding:12px 14px !important;
+ border-bottom:1px solid #edf0f5 !important;
+}
+
+.visual-table th,
+table th {
+ background:#f6f8fc !important;
+ color:#64738a !important;
+}
+
+.tsp-stat,
+.stat {
+ background:#f6f8fc !important;
+ border:1px solid #edf1f7 !important;
+ border-radius:11px !important;
+ padding:20px !important;
+}
+
+.tsp-stat h2,
+.stat h2 {
+ color:var(--accent) !important;
+}
+
+.final-route {
+ background:linear-gradient(120deg,#142541,#203b66) !important;
+ border-radius:11px !important;
+ padding:24px !important;
+}
+
+.progress {
+ background:#edf0f5 !important;
+ border-radius:20px !important;
+}
+
+.progress div {
+ background:linear-gradient(90deg,#3563e9,#83a3ff) !important;
+}
+
+@media(max-width:760px) {
+ h1 {font-size:28px !important}
+ .visual-card,.tsp-card,.card {padding:19px !important}
+}
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<main class="main" style="margin-left:0">
+<div class="tsp-wrap">
+
+<a href="/algorithms" style="color:#3867e8;text-decoration:none;font-weight:bold">← Algorithm Center</a>
+
+<h1 style="margin-top:25px">Nearest Neighbor TSP Simulator</h1>
+<p style="color:#8793a7;margin-top:8px">Step-by-step greedy route optimization.</p>
+
+<div class="tsp-card">
+<h2>Route Statistics</h2>
+<div class="tsp-stats" style="margin-top:20px">
+<div class="tsp-stat">
+<small>DELIVERY LOCATIONS</small>
+<h2 id="locations">0</h2>
+</div>
+<div class="tsp-stat">
+<small>TOTAL DISTANCE</small>
+<h2 id="distance">0 km</h2>
+</div>
+<div class="tsp-stat">
+<small>STEPS COMPLETED</small>
+<h2 id="completed">0</h2>
+</div>
+</div>
+</div>
+
+<div class="tsp-card">
+<h2>Algorithm Execution</h2>
+<p style="color:#8793a7;margin-top:10px">Observe how the algorithm selects the nearest unvisited location.</p>
+
+<div class="controls">
+<button onclick="loadRoute()">Load Route</button>
+<button onclick="previousStep()" id="previous" disabled>← Previous</button>
+<button onclick="nextStep()" id="next" disabled>Next Step →</button>
+<button onclick="playAll()" id="play" disabled>Show All Steps</button>
+</div>
+
+<div class="progress"><div id="progressBar"></div></div>
+
+<div id="stepDisplay" style="margin-top:25px">
+Click Load Route to begin.
+</div>
+</div>
+
+<div class="tsp-card">
+<h2>Final Optimized Tour</h2>
+<div id="finalRoute" class="final-route" style="margin-top:18px">
+Waiting for route calculation...
+</div>
+</div>
+
+<div class="tsp-card">
+<h2>Algorithm Explanation</h2>
+<p style="line-height:1.9;color:#69788d;margin-top:15px">
+1. Start from the depot.<br>
+2. Identify all unvisited delivery locations.<br>
+3. Calculate distances to all unvisited locations.<br>
+4. Select the nearest location.<br>
+5. Repeat until all locations are visited.<br>
+6. Return to the starting depot.
+</p>
+<strong>Time Complexity: O(VÂ²)</strong><br><br>
+<strong>Space Complexity: O(V)</strong><br><br>
+<strong>Technique: Greedy Approximation</strong>
+</div>
+
+</div>
+</main>
+
+<script>
+let steps = [];
+let route = [];
+let distance = 0;
+let current = 0;
+
+async function loadRoute(){
+    try{
+        const response = await fetch("/api/tsp-details");
+        if(!response.ok) throw new Error("Route calculation failed");
+
+        const data = await response.json();
+
+        steps = data.steps;
+        route = data.route;
+        distance = data.distance;
+        current = 0;
+
+        document.getElementById("locations").innerText =
+            data.locations.length;
+
+        document.getElementById("distance").innerText =
+            distance + " km";
+
+        document.getElementById("finalRoute").innerText =
+            route.join(" → ") + " | Total: " + distance + " km";
+
+        document.getElementById("previous").disabled = true;
+        document.getElementById("next").disabled = false;
+        document.getElementById("play").disabled = false;
+
+        renderStep();
+    }catch(error){
+        alert(error.message);
+    }
+}
+
+function renderStep(){
+    if(!steps.length)return;
+
+    const step = steps[current];
+
+    let html = `
+        <div class="step-card">
+        <h3>Step ${current+1} of ${steps.length}</h3>
+        <p style="margin-top:12px">Current location: <b>${step.current}</b></p>
+    `;
+
+    if(step.return_to_depot){
+        html += `<p style="margin-top:12px" class="selected-location">
+            All deliveries completed. Return to Depot.
+        </p>`;
+    }else{
+        html += `<h4 style="margin-top:20px">Distance comparisons</h4>`;
+
+        step.candidates.forEach(candidate=>{
+            html += `
+                <span class="candidate">
+                    ${candidate.location}: ${candidate.distance} km
+                </span>
+            `;
+        });
+
+        html += `
+            <p style="margin-top:18px">
+            Selected location:
+            <span class="selected-location">${step.selected}</span>
+            </p>
+        `;
+    }
+
+    html += `
+        <p style="margin-top:12px">
+        Travel distance: <b>${step.distance} km</b>
+        </p>
+        </div>
+    `;
+
+    document.getElementById("stepDisplay").innerHTML = html;
+
+    document.getElementById("completed").innerText = current+1;
+
+    document.getElementById("progressBar").style.width =
+        ((current+1)/steps.length*100)+"%";
+
+    document.getElementById("previous").disabled = current===0;
+    document.getElementById("next").disabled = current===steps.length-1;
+}
+
+function nextStep(){
+    if(current<steps.length-1){
+        current++;
+        renderStep();
+    }
+}
+
+function previousStep(){
+    if(current>0){
+        current--;
+        renderStep();
+    }
+}
+
+function playAll(){
+    if(!steps.length)return;
+    current=steps.length-1;
+    renderStep();
+}
+</script>
+</body>
+</html>
+

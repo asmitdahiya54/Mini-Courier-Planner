@@ -1,0 +1,5 @@
+name,status,detail
+Merge Sort descending order,PASS,Priorities should be sorted from highest to lowest.
+0/1 Knapsack optimal selection,PASS,Capacity 5 should produce maximum priority 22.
+Dijkstra shortest distance,PASS,Shortest path A -> B -> C should have distance 5.
+Nearest Neighbor TSP route,PASS,Route must visit every location once and return to start.

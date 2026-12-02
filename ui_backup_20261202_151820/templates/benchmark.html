@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CourierPro | Benchmark Laboratory</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fc;color:#1b2940;font-family:Arial,sans-serif}
+main{max-width:1250px;margin:auto;padding:35px 25px}
+a{color:#3565df;text-decoration:none;font-weight:bold}
+h1{font-size:32px;margin:25px 0 8px}
+.subtitle{color:#8290a5;margin-bottom:28px}
+.card{background:white;border:1px solid #e8edf5;border-radius:15px;padding:24px;margin:20px 0;box-shadow:0 5px 20px #14233f08}
+button{border:0;background:#3867e8;color:white;padding:14px 22px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:#f3f6fc;padding:20px;border-radius:10px}
+.stat small{color:#8290a5}
+.stat h2{color:#3867e8;margin:12px 0 0;font-size:26px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #edf0f5;font-size:13px}
+th{color:#75849b;background:#f7f9fd}
+.pass{color:#159b72;font-weight:bold}
+.fail{color:#dc4545;font-weight:bold}
+.bar-row{display:grid;grid-template-columns:170px 1fr 100px;align-items:center;gap:12px;margin:17px 0;font-size:12px}
+.bar-bg{height:13px;background:#edf1f8;border-radius:20px;overflow:hidden}
+.bar{height:100%;background:#3867e8;border-radius:20px}
+#status{margin-top:15px;color:#738198}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}main{padding:20px 14px}.bar-row{grid-template-columns:100px 1fr 75px}}
+</style>
+</head>
+<body>
+<main>
+
+<a href="/algorithms">← Algorithm Center</a>
+
+<h1>Benchmark Laboratory</h1>
+<p class="subtitle">Performance evaluation and correctness testing of CourierPro algorithms.</p>
+
+<div class="card">
+<h2>Performance Testing System</h2>
+<p style="color:#8290a5">Run four algorithms across multiple input sizes with three independent trials per measurement.</p>
+<button id="runButton" onclick="runBenchmark()">▶ Run Complete Benchmark</button>
+<p id="status">Ready to execute performance tests.</p>
+</div>
+
+<div class="card">
+<h2>Benchmark Overview</h2>
+<div class="stats">
+<div class="stat"><small>Measurements</small><h2 id="measurementCount">0</h2></div>
+<div class="stat"><small>Algorithms</small><h2>4</h2></div>
+<div class="stat"><small>Tests Passed</small><h2 id="passedCount">0</h2></div>
+<div class="stat"><small>Trials / Measurement</small><h2>3</h2></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Execution Time Comparison</h2>
+<p style="color:#8290a5">Average execution time in seconds.</p>
+<div id="charts">Run the benchmark to generate charts.</div>
+</div>
+
+<div class="card">
+<h2>Detailed Performance Results</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Algorithm</th><th>Input Size</th><th>Average Time (s)</th><th>Trials</th></tr></thead>
+<tbody id="results">
+<tr><td colspan="4">No benchmark results yet.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="card">
+<h2>Algorithm Correctness Tests</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Test Case</th><th>Status</th><th>Explanation</th></tr></thead>
+<tbody id="tests">
+<tr><td colspan="3">Run benchmark to validate algorithms.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="card">
+<h2>Generated Reports</h2>
+<ul>
+<li>results/performance_report.csv</li>
+<li>results/correctness_report.csv</li>
+<li>results/sorting_knapsack.png</li>
+<li>results/graph_performance.png</li>
+</ul>
+</div>
+
+</main>
+
+<script>
+async function runBenchmark(){
+    const button=document.getElementById("runButton");
+    const status=document.getElementById("status");
+
+    button.disabled=true;
+    button.innerText="Running benchmark...";
+    status.innerText="Testing algorithms. Please wait...";
+
+    try{
+        const response=await fetch("/api/benchmark/run",{method:"POST"});
+        const data=await response.json();
+
+        if(!response.ok)throw new Error(data.error||"Benchmark failed");
+
+        document.getElementById("measurementCount").innerText=data.rows.length;
+        document.getElementById("passedCount").innerText=
+            data.passed_tests+"/"+data.total_tests;
+
+        document.getElementById("results").innerHTML=data.rows.map(row=>`
+            <tr>
+                <td>${row.algorithm}</td>
+                <td>${row.size.toLocaleString()}</td>
+                <td>${row.average_time.toFixed(7)}</td>
+                <td>${row.trials}</td>
+            </tr>
+        `).join("");
+
+        document.getElementById("tests").innerHTML=data.tests.map(test=>`
+            <tr>
+                <td>${test.name}</td>
+                <td class="${test.status==="PASS"?"pass":"fail"}">${test.status}</td>
+                <td>${test.detail}</td>
+            </tr>
+        `).join("");
+
+        const algorithms=[...new Set(data.rows.map(r=>r.algorithm))];
+
+        document.getElementById("charts").innerHTML=algorithms.map(name=>{
+            const rows=data.rows.filter(r=>r.algorithm===name);
+            const maximum=Math.max(...rows.map(r=>r.average_time),0.000000001);
+
+            return `<h3 style="margin-top:25px">${name}</h3>`+
+                rows.map(row=>`
+                    <div class="bar-row">
+                        <span>Size: ${row.size}</span>
+                        <div class="bar-bg">
+                            <div class="bar" style="width:${Math.max(1,row.average_time/maximum*100)}%"></div>
+                        </div>
+                        <b>${row.average_time.toFixed(6)}s</b>
+                    </div>
+                `).join("");
+        }).join("");
+
+        status.innerText="Benchmark completed successfully. Reports saved in results/.";
+    }catch(error){
+        status.innerText="Error: "+error.message;
+    }finally{
+        button.disabled=false;
+        button.innerText="↻ Run Benchmark Again";
+    }
+}
+</script>
+</body>
+</html>
