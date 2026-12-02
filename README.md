@@ -1,6 +1,6 @@
 # 🚚 CourierPro – Intelligent Mini Courier Planner
 
-A Python Flask-based courier planning system developed as a Design and Analysis of Algorithms (DAA) capstone project at **K.R. Mangalam University**.
+A Python Flask-based courier planning system developed as a Design and Analysis of Algorithms (DAA) capstone project 
 
 CourierPro demonstrates how algorithmic techniques can improve parcel prioritisation, delivery planning, shortest-path calculation, and route optimisation.
 
